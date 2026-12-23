@@ -96,6 +96,21 @@ def product_overview(exclude=None):
       <div class="product-grid {'product-grid-related' if exclude else ''}">{cards}</div></div></section>'''
 
 def product_page(p, button):
+    if p['slug'] == 'clubemais':
+        from pathlib import Path
+        from string import Template
+
+        root = Path(__file__).parent
+        page = Template((root / 'clubemais.html').read_text(encoding='utf-8'))
+        partner = Template((root / 'clubemais-parceiros.html').read_text(encoding='utf-8'))
+        photo = '<img src="/assets/company-family-figma.png" alt="" loading="lazy">'
+        sections = (
+            partner.substitute(section_id='parceiros', photo=''),
+            partner.substitute(section_id='parceiros-atalhos', photo=''),
+            partner.substitute(section_id='parceiros-foto', photo=photo),
+        )
+        return page.substitute(partner_sections=''.join(sections)) + product_overview(exclude=p['slug'])
+
     benefits = ''.join(f'<li><span class="product-benefit-icon"><img src="/assets/products/check.svg" width="24" height="24" alt=""></span><span>{escape(text)}</span></li>' for text in p['benefits'])
     return f'''<div class="product-detail" style="{theme(p)}">
       <div class="wrap product-breadcrumb"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/#produtos">Produtos</a><span aria-hidden="true">/</span><span>{p['name']}</span></div>
