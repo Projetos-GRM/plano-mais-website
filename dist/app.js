@@ -10,7 +10,7 @@ menu?.addEventListener('click', () => {
  const open = menu.getAttribute('aria-expanded') !== 'true';
  menu.setAttribute('aria-expanded', String(open));
  navigation.classList.toggle('open', open);
- menu.textContent = open ? 'Fechar' : 'Menu';
+ menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
  if (!open) navDropdowns.forEach(dropdown => { dropdown.open = false; });
 });
 document.addEventListener('keydown', event => {
